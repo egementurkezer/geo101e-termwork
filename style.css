@@ -1,0 +1,31 @@
+html, body, h1, h2, h3, h4, h5, h6 {
+  font-family: "Roboto", sans-serif;
+}
+
+.cv-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 601px) {
+  .cv-grid {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+.input-box {
+  margin-bottom: 10px;
+}
+
+.m-cell {
+  width: 55px;
+  padding: 5px;
+  margin: 2px;
+  text-align: center;
+}
+
+.matrix-wrap {
+  overflow-x: auto;
+  white-space: nowrap;
+}
