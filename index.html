@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Egemen Türkezer - GEO 101E</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/6/w3.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="w3-light-grey">
+
+<main class="w3-content w3-margin-top" style="max-width:1400px">
+
+<div class="cv-grid w3-padding">
+
+<div>
+  <div class="w3-white w3-text-grey w3-card-4">
+    <div class="w3-container w3-teal w3-padding-24">
+      <h2>Egemen Türkezer</h2>
+      <p style="margin:0;">Geomatics Engineering Student</p>
+    </div>
+
+    <div class="w3-container">
+      <p><i class="fa fa-university fa-fw w3-margin-right w3-large w3-text-teal"></i>Istanbul Technical University</p>
+      <p><i class="fa fa-home fa-fw w3-margin-right w3-large w3-text-teal"></i>Istanbul, Turkey</p>
+      <p><i class="fa fa-book fa-fw w3-margin-right w3-large w3-text-teal"></i>GEO 101E Term Project</p>
+
+      <hr>
+
+      <p class="w3-large"><b><i class="fa fa-certificate fa-fw w3-margin-right w3-text-teal"></i>Education</b></p>
+      <p><b>Istanbul Technical University</b><br>Geomatics Engineering (2026 - Current)</p>
+      <p><b>Istek Kusadasi Schools</b><br>High School</p>
+      <br>
+    </div>
+  </div>
+</div>
+
+<div>
+
+  <section class="w3-container w3-card w3-white w3-margin-bottom">
+    <h2 class="w3-text-grey w3-padding-16">
+      <i class="fa fa-compass fa-fw w3-margin-right w3-xxlarge w3-text-teal"></i>
+      Fundamental Calculations
+    </h2>
+
+    <div class="w3-container">
+      <div class="w3-row-padding" style="margin:0 -16px 12px -16px;">
+        <div class="w3-half input-box">
+          <label>Calculation Type</label>
+          <select id="calcType" class="w3-select w3-border" onchange="changeMode()">
+            <option value="1">1st Fundamental (Find XB, YB)</option>
+            <option value="2">2nd Fundamental (Find SAB, tAB)</option>
+          </select>
+        </div>
+        <div class="w3-half input-box">
+          <label>Angle Unit</label>
+          <select id="angleUnit" class="w3-select w3-border">
+            <option value="grad">Grad (gon)</option>
+            <option value="deg">Degree (°)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="mode1">
+        <div class="w3-row-padding" style="margin:0 -16px;">
+          <div class="w3-half input-box">
+            <label>XA (m)</label>
+            <input class="w3-input w3-border" type="number" step="any" id="xa1" value="1000">
+          </div>
+          <div class="w3-half input-box">
+            <label>YA (m)</label>
+            <input class="w3-input w3-border" type="number" step="any" id="ya1" value="500">
+          </div>
+        </div>
+        <div class="w3-row-padding" style="margin:0 -16px;">
+          <div class="w3-half input-box">
+            <label>Horizontal Distance SAB (m)</label>
+            <input class="w3-input w3-border" type="number" step="any" id="sab" value="150">
+          </div>
+          <div class="w3-half input-box">
+            <label>Azimuth tAB</label>
+            <input class="w3-input w3-border" type="number" step="any" id="tab" value="65.5">
+          </div>
+        </div>
+      </div>
+
+      <div id="mode2" style="display:none;">
+        <div class="w3-row-padding" style="margin:0 -16px;">
+          <div class="w3-half input-box">
+            <label>XA (m)</label>
+            <input class="w3-input w3-border" type="number" step="any" id="xa2" value="1000">
+          </div>
+          <div class="w3-half input-box">
+            <label>YA (m)</label>
+            <input class="w3-input w3-border" type="number" step="any" id="ya2" value="500">
+          </div>
+        </div>
+        <div class="w3-row-padding" style="margin:0 -16px;">
+          <div class="w3-half input-box">
+            <label>XB (m)</label>
+            <input class="w3-input w3-border" type="number" step="any" id="xb2" value="1077.16">
+          </div>
+          <div class="w3-half input-box">
+            <label>YB (m)</label>
+            <input class="w3-input w3-border" type="number" step="any" id="yb2" value="628.64">
+          </div>
+        </div>
+      </div>
+
+      <p>
+        <button class="w3-button w3-teal" onclick="calculateFundamental()">Calculate</button>
+      </p>
+
+      <div id="fundOut" class="w3-panel w3-pale-green w3-leftbar w3-border-teal w3-padding-16" style="display:none;"></div>
+      <br>
+    </div>
+  </section>
+
+  <section class="w3-container w3-card w3-white w3-margin-bottom">
+    <h2 class="w3-text-grey w3-padding-16">
+      <i class="fa fa-exchange fa-fw w3-margin-right w3-xxlarge w3-text-teal"></i>
+      Coordinate Transformation
+    </h2>
+
+    <div class="w3-container">
+      <p><b>Common Point 1</b></p>
+      <div class="w3-row-padding" style="margin:0 -16px;">
+        <div class="w3-quarter input-box">
+          <label>Local x1</label>
+          <input class="w3-input w3-border" type="number" step="any" id="lx1" value="100">
+        </div>
+        <div class="w3-quarter input-box">
+          <label>Local y1</label>
+          <input class="w3-input w3-border" type="number" step="any" id="ly1" value="100">
+        </div>
+        <div class="w3-quarter input-box">
+          <label>Target X1</label>
+          <input class="w3-input w3-border" type="number" step="any" id="gx1" value="1000">
+        </div>
+        <div class="w3-quarter input-box">
+          <label>Target Y1</label>
+          <input class="w3-input w3-border" type="number" step="any" id="gy1" value="500">
+        </div>
+      </div>
+
+      <p><b>Common Point 2</b></p>
+      <div class="w3-row-padding" style="margin:0 -16px;">
+        <div class="w3-quarter input-box">
+          <label>Local x2</label>
+          <input class="w3-input w3-border" type="number" step="any" id="lx2" value="200">
+        </div>
+        <div class="w3-quarter input-box">
+          <label>Local y2</label>
+          <input class="w3-input w3-border" type="number" step="any" id="ly2" value="100">
+        </div>
+        <div class="w3-quarter input-box">
+          <label>Target X2</label>
+          <input class="w3-input w3-border" type="number" step="any" id="gx2" value="1086.6">
+        </div>
+        <div class="w3-quarter input-box">
+          <label>Target Y2</label>
+          <input class="w3-input w3-border" type="number" step="any" id="gy2" value="550">
+        </div>
+      </div>
+
+      <p><b>New Point (Local Coordinates)</b></p>
+      <div class="w3-row-padding" style="margin:0 -16px;">
+        <div class="w3-half input-box">
+          <label>Local x</label>
+          <input class="w3-input w3-border" type="number" step="any" id="lxp" value="150">
+        </div>
+        <div class="w3-half input-box">
+          <label>Local y</label>
+          <input class="w3-input w3-border" type="number" step="any" id="lyp" value="125">
+        </div>
+      </div>
+
+      <p>
+        <button class="w3-button w3-teal" onclick="transformCoordinates()">Calculate</button>
+      </p>
+
+      <div id="coordOut" class="w3-panel w3-pale-green w3-leftbar w3-border-teal w3-padding-16" style="display:none;"></div>
+      <br>
+    </div>
+  </section>
+
+  <section class="w3-container w3-card w3-white w3-margin-bottom">
+    <h2 class="w3-text-grey w3-padding-16">
+      <i class="fa fa-calculator fa-fw w3-margin-right w3-xxlarge w3-text-teal"></i>
+      Angle Conversion & Trigonometry
+    </h2>
+
+    <div class="w3-container">
+      <p>Enter 4 angles in degrees:</p>
+      <div class="w3-row-padding" style="margin:0 -16px;">
+        <div class="w3-quarter input-box">
+          <label>Angle 1 (°)</label>
+          <input class="w3-input w3-border" type="number" step="any" id="a1" value="30">
+        </div>
+        <div class="w3-quarter input-box">
+          <label>Angle 2 (°)</label>
+          <input class="w3-input w3-border" type="number" step="any" id="a2" value="45">
+        </div>
+        <div class="w3-quarter input-box">
+          <label>Angle 3 (°)</label>
+          <input class="w3-input w3-border" type="number" step="any" id="a3" value="60">
+        </div>
+        <div class="w3-quarter input-box">
+          <label>Angle 4 (°)</label>
+          <input class="w3-input w3-border" type="number" step="any" id="a4" value="120">
+        </div>
+      </div>
+
+      <p>
+        <button class="w3-button w3-teal" onclick="calculateAngles()">Calculate</button>
+      </p>
+
+      <div class="w3-responsive">
+        <table class="w3-table-all w3-small" id="angleTable" style="display:none;">
+          <thead>
+            <tr class="w3-teal">
+              <th>#</th>
+              <th>Degree (°)</th>
+              <th>sin (deg)</th>
+              <th>cos (deg)</th>
+              <th>tan (deg)</th>
+              <th>Grad (gon)</th>
+              <th>sin (grad)</th>
+              <th>cos (grad)</th>
+              <th>tan (grad)</th>
+            </tr>
+          </thead>
+          <tbody id="angleBody"></tbody>
+        </table>
+      </div>
+      <br>
+    </div>
+  </section>
+
+  <section class="w3-container w3-card w3-white w3-margin-bottom">
+    <h2 class="w3-text-grey w3-padding-16">
+      <i class="fa fa-th fa-fw w3-margin-right w3-xxlarge w3-text-teal"></i>
+      Matrix Multiplication (Max 5x5)
+    </h2>
+
+    <div class="w3-container">
+      <div class="w3-row-padding" style="margin:0 -16px 12px -16px;">
+        <div class="w3-third input-box">
+          <label>Rows of A</label>
+          <select id="rowsA" class="w3-select w3-border" onchange="makeMatrices()">
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+        <div class="w3-third input-box">
+          <label>Cols of A / Rows of B</label>
+          <select id="colsA" class="w3-select w3-border" onchange="makeMatrices()">
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+        <div class="w3-third input-box">
+          <label>Cols of B</label>
+          <select id="colsB" class="w3-select w3-border" onchange="makeMatrices()">
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="w3-row-padding" style="margin:0 -16px;">
+        <div class="w3-half w3-margin-bottom">
+          <h5><b>Matrix A</b></h5>
+          <div id="matA" class="matrix-wrap"></div>
+        </div>
+        <div class="w3-half w3-margin-bottom">
+          <h5><b>Matrix B</b></h5>
+          <div id="matB" class="matrix-wrap"></div>
+        </div>
+      </div>
+
+      <p>
+        <button class="w3-button w3-teal" onclick="multiply()">Multiply</button>
+      </p>
+
+      <div id="matOut" class="w3-responsive"></div>
+      <br>
+    </div>
+  </section>
+
+</div>
+
+</div>
+</main>
+
+<footer class="w3-container w3-teal w3-center w3-margin-top w3-padding-16">
+  <p>Egemen Türkezer - GEO 101E</p>
+  <p>Powered by <a href="https://www.w3schools.com/w3css/default.asp" target="_blank">w3.css</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
